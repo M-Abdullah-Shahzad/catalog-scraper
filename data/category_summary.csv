@@ -1,0 +1,4 @@
+category,subcategory,total_products,avg_price,min_price,max_price,missing_description_count,duplicates_removed
+Computers,Laptops,117,909.3938461538462,295.99,1799.0,0,0
+Computers,Tablets,21,232.03761904761905,69.99,603.99,0,0
+Phones,Touch,9,400.65666666666664,24.99,899.99,0,0

@@ -1,123 +1,92 @@
-# Catalog Scraper Mini Project
+# E-commerce Catalog Scraper
 
-This project implements a **catalog scraper** for the test e-commerce site at:
+![Python](https://img.shields.io/badge/Python-3.x-blue?logo=python) ![Scraping](https://img.shields.io/badge/Scraping-BeautifulSoup-success) ![Tests](https://img.shields.io/badge/Tests-pytest-blue)
 
-- https://webscraper.io/test-sites/e-commerce/static
+A Python scraper for the static e-commerce training site at [webscraper.io](https://webscraper.io/test-sites/e-commerce/static). It discovers categories and subcategories, follows pagination, visits product detail pages and exports normalized CSV files.
 
-It demonstrates: **GitHub branching workflow**, **uv-based Python project management**, **BeautifulSoup scraping**, **pagination traversal**, **detail page scraping**, and **clean CSV exports**.
+## Features
+- Dynamic category and subcategory discovery.
+- Paginated listing traversal.
+- Product detail-page extraction.
+- Extracts title, price, URL, image, description, review count and available specifications.
+- Exports `data/products.csv` and `data/category_summary.csv`.
+- Deduplication based primarily on product URL.
 
----
+## Scraping workflow
 
-## ✅ What it does
+```mermaid
+flowchart TD
+ A[Start crawler] --> B[Discover categories]
+ B --> C[Visit subcategories]
+ C --> D[Follow listing pagination]
+ D --> E[Collect product URLs]
+ E --> F[Fetch product detail pages]
+ F --> G[Parse and normalize fields]
+ G --> H[Deduplicate records]
+ H --> I[Export product CSV]
+ H --> J[Export category summary]
+```
 
-- Discovers **categories** and **subcategories** dynamically (no hardcoding)
-- Follows **paginated listing pages** for each subcategory
-- Collects **product links** and visits each **product detail page**
-- Extracts & cleans:
-  - category / subcategory
-  - product title
-  - price (normalized to float)
-  - product URL
-  - image URL
-  - description
-  - review count (if available)
-  - important spec/detail field (when available)
-  - source page number
-- Produces two output files:
-  - `data/products.csv`
-  - `data/category_summary.csv`
+## Stack
+Python, uv, requests, BeautifulSoup and pytest.
 
----
+## Prerequisites
+- Python version specified in `.python-version`.
+- [uv](https://docs.astral.sh/uv/) package manager.
 
-## 🧰 Tech stack (required)
-
-- Python
-- **uv** (project & dependency management)
-- requests
-- beautifulsoup4
-- pytest (for tests)
-
----
-
-## 🚀 Setup (uv)
+## Installation
 
 ```bash
-# Ensure you are in the project root
-cd "c:\Users\usama\AppData\Roaming\jupyter\runtime\T&T Quiz 0083"
-
-# Install (sync) dependencies
+git clone https://github.com/M-Abdullah-Shahzad/catalog-scraper.git
+cd catalog-scraper
 uv sync
 ```
 
-> The project is configured via `pyproject.toml`, and dependencies are managed with `uv`.
-
----
-
-## ▶️ Run the scraper
+## Run
 
 ```bash
 uv run python main.py
 ```
 
-Outputs are written to:
+Generated files:
 - `data/products.csv`
 - `data/category_summary.csv`
 
----
-
-## 🧪 Run tests
+## Tests
 
 ```bash
 uv run pytest
 ```
 
----
+The repository includes pytest-based test support. The documented test command should be run locally; this README update does not claim a test pass.
 
-## 🌲 Branch workflow followed (as required)
+| Test area | Expected behaviour |
+|---|---|
+| URL joining | Relative and protocol-relative links resolve correctly |
+| Parsing | Available product fields are extracted |
+| Pagination | Listing pages are traversed |
+| Deduplication | Repeated product URLs are not exported twice |
+| Export | CSV headers and rows are written to expected paths |
 
-1. `master` (main) - baseline scaffold
-2. `dev` - development integration branch
-3. `feature/catalog-navigation` - improved category + subcategory discovery
-4. `feature/product-details` - enhanced detail-page parsing (reviews, specs)
-5. `fix/url-resolution` - improved URL joining (protocol-relative / edge cases)
-6. `fix/deduplication` - improved dedupe logic in exports
-7. Merged features/fixes into `dev` and then `dev` into `master`
+## Project structure
 
----
-
-## 📝 Assumptions
-
-- The site structure is stable and uses consistent URL patterns.
-- Pagination is driven via `?page=` query parameters.
-- Product uniqueness is determined primarily by product URL.
-
----
-
-## ⚠️ Limitations
-
-- If the site changes its HTML structure (class names, layout), the scraper may need selector updates.
-- The scraper does not support JavaScript-driven content (the target site is static).
-- Rate limiting / politeness is minimal (no delays). Use responsibly.
-
----
-
-## 📁 Project structure
-
+```text
+pyproject.toml
+main.py
+src/
+  scraper/
+    crawler.py
+    parsers.py
+    exporters.py
+    utils.py
+tests/
+  conftest.py
+  test_utils.py
+data/
 ```
-project/
-├── pyproject.toml
-├── README.md
-├── data/
-│   ├── products.csv
-│   └── category_summary.csv
-├── src/
-│   ├── main.py
-│   └── scraper/
-│       ├── crawler.py
-│       ├── parsers.py
-│       ├── exporters.py
-│       └── utils.py
-└── tests/
-    ├── conftest.py
-    └── test_utils.py
-```
+
+## Responsible scraping and limitations
+The target is a static training site. Its HTML structure may change, and JavaScript-rendered content is not supported by the described implementation. Use polite request rates, respect site terms and robots guidance, and avoid overloading the target.
+
+## License
+See repository for licensing terms.
